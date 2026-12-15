@@ -217,7 +217,7 @@ function makeUrlRelative(originalSrc) {
 // rewriteContentDaLiveImageUrls look at <source>) gets LOC_SRC_ATTR, and only when marked -
 // that's the sole case where losing the absolute src here would silently drop translation.
 function makeImagesRelative(document, markedHrefs) {
-  const els = document.querySelectorAll('img[src*="media_"], source[srcset*="media_"]');
+  const els = document.querySelectorAll(`img[src*="media_"]:not(${VALUE_SELECTOR} *), source[srcset*="media_"]:not(${VALUE_SELECTOR} *)`);
   els.forEach((el) => {
     if (el.nodeName === 'IMG') {
       const relativeSrc = makeUrlRelative(el.src);
@@ -283,7 +283,7 @@ const resetAltText = (document) => {
 };
 
 function resetIcons(doc) {
-  const icons = doc.querySelectorAll('span.icon');
+  const icons = doc.querySelectorAll(`span.icon:not(${VALUE_SELECTOR} *)`);
   icons.forEach((icon) => {
     const parent = icon.parentElement;
     const iconClass = [...icon.classList].find((cls) => cls.startsWith('icon-'));
@@ -305,7 +305,7 @@ function resetHrefs(doc, org, repo) {
 // keepMediaRefs: Helix 6 pages store media bus images as ./media_ refs, so only an image DNT
 // stashed (LOC_SRC_ATTR) goes back to its original src there.
 function resetImages(doc, org, repo, { keepMediaRefs = false } = {}) {
-  const imgs = doc.querySelectorAll('[src^="./media_"], [srcset^="./media_"]');
+  const imgs = doc.querySelectorAll(`[src^="./media_"]:not(${VALUE_SELECTOR} *), [srcset^="./media_"]:not(${VALUE_SELECTOR} *)`);
   imgs.forEach((img) => {
     if (img.src) {
       // A marked image whose translation never completed the rewrite (still relative):
